@@ -1,3 +1,12 @@
+---
+title: Multi Agent Debate System
+emoji: 🧠
+colorFrom: teal
+colorTo: purple
+sdk: docker
+app_port: 7860
+---
+
 # Multi-Agent Debate System
 
 A production-minded MVP for a local Ollama-powered multi-agent debate workflow.
@@ -40,10 +49,28 @@ Set these environment variables if needed:
 
 ```bash
 OLLAMA_URL=http://localhost:11434/api/generate
-OLLAMA_MODEL=llama3
+OLLAMA_MODEL=llama3.2:1b
 ```
 
-You can switch to `mistral` or another local Ollama model by changing `OLLAMA_MODEL`.
+You can switch to `mistral`, `llama3`, or another local Ollama model by changing `OLLAMA_MODEL`.
+
+## Deploy Free On Hugging Face Spaces
+
+This branch is prepared for Hugging Face Spaces using the Docker SDK. It runs
+Next.js and Ollama in the same container because Spaces does not run Docker
+Compose.
+
+1. Create a new Space at Hugging Face.
+2. Choose `Docker` as the SDK.
+3. Choose `CPU Basic` free hardware.
+4. Push this branch to the Space repository or connect it from GitHub.
+5. Wait for the build to finish, then open the Space URL.
+
+The container exposes port `7860`, starts Ollama, pulls
+`llama3.2:1b` by default, and starts the Next.js standalone server.
+
+Free Spaces can sleep when inactive. The first request after sleep can be slow
+because Ollama and the model need to warm up.
 
 ## Deploy With Docker
 
