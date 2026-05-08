@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 210 40% 98%;
+  --foreground: 222 47% 11%;
+  --card: 0 0% 100%;
+  --card-foreground: 222 47% 11%;
+  --primary: 222 47% 11%;
+  --primary-foreground: 210 40% 98%;
+  --secondary: 210 32% 93%;
+  --secondary-foreground: 222 47% 11%;
+  --muted: 210 32% 93%;
+  --muted-foreground: 215 16% 47%;
+  --accent: 178 51% 88%;
+  --accent-foreground: 183 80% 16%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 214 32% 88%;
+  --input: 214 32% 88%;
+  --ring: 184 77% 34%;
+}
+
+* {
+  border-color: hsl(var(--border));
+}
+
+html {
+  min-height: 100%;
+  background: hsl(var(--background));
+}
+
+body {
+  min-height: 100%;
+  color: hsl(var(--foreground));
+  background:
+    radial-gradient(circle at top left, rgba(45, 212, 191, 0.16), transparent 30rem),
+    linear-gradient(135deg, #f8fafc 0%, #eef6f3 46%, #f7f1f8 100%);
+}
+
+::selection {
+  background: rgba(20, 184, 166, 0.24);
+}
+
+.debate-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(100, 116, 139, 0.4) transparent;
+}
+
+.debate-scrollbar::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+
+.debate-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.38);
+  border-radius: 999px;
+}
